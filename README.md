@@ -97,6 +97,16 @@ On Windows, run it from PowerShell: Git Bash rewrites arguments starting with
 PowerShell, `make` needs Git's Unix tools in the `PATH` (e.g.
 `C:\Program Files\Git\usr\bin`).
 
+## Release
+
+The [Release](.github/workflows/release.yml) workflow builds and tests the theme
+each time a GitHub release is published, then attaches
+`nginx-fancyindex-flat-theme.tar.gz` and its `.sha256` to the release. The
+archive holds the `build` directory (paths start with `build/`), built for
+`/theme/`, owned by root and identical on every build of a commit. A published
+archive is never replaced. The release tag must be the version in
+`package.json` (e.g. `1.3.3`), which the header appends to its URLs.
+
 ## Deployment
 
 The [Deploy](.github/workflows/deploy.yml) workflow builds, tests and copies the
