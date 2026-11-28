@@ -111,6 +111,12 @@ test('list keeps all files when fancyindex hides the parent directory row', asyn
                    ['a.pdf', 'b.mp3']);
 });
 
+test('list drops the current and parent directory entries listed on Cygwin', async () => {
+  const document = await render('/films/', ['./', '../', ['../?C=N&amp;O=A', '../'], 'a.pdf', '.hidden/', '..foo/', '.../']);
+  assert.deepEqual([...document.getElementById('list').rows].slice(1).map((row) => row.cells[1].textContent),
+                   ['a.pdf', '.hidden/', '..foo/', '.../']);
+});
+
 test('list works in an empty subdirectory', async () => {
   const document = await render('/films/', []);
   const list = document.getElementById('list');
