@@ -107,4 +107,7 @@ clean:
 release:
 	$(MAKE) clean
 	$(MAKE) all
-	tar -cvzf nginx-fancyindex-flat-theme.tar.gz build
+	# Owned by root, and the same bytes on every build of a commit: servers
+	# check the archive's sha256.
+	tar --sort=name --mtime=@$$(git log -1 --format=%ct) --owner=0 --group=0 \
+		--numeric-owner -cf - build | gzip -n > nginx-fancyindex-flat-theme.tar.gz

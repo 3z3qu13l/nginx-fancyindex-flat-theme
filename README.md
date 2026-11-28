@@ -101,8 +101,10 @@ PowerShell, `make` needs Git's Unix tools in the `PATH` (e.g.
 
 The [Release](.github/workflows/release.yml) workflow builds and tests the theme
 each time a GitHub release is published, then attaches
-`nginx-fancyindex-flat-theme.tar.gz` (the `build` directory, for `/theme/`) and
-its `.sha256` to the release. The release tag must be the version in
+`nginx-fancyindex-flat-theme.tar.gz` and its `.sha256` to the release. The
+archive holds the `build` directory (paths start with `build/`), built for
+`/theme/`, owned by root and identical on every build of a commit. A published
+archive is never replaced. The release tag must be the version in
 `package.json` (e.g. `1.3.3`), which the header appends to its URLs.
 
 ## Deployment
