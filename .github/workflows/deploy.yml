@@ -1,7 +1,13 @@
 name: Deploy
+# Disabled: swizzin installs the theme from the archive the Release workflow
+# attaches. A published release no longer deploys it; to deploy on each
+# release again, restore this trigger:
+# on:
+#   release:
+#     types: [published]
+# Only a manual run remains, which keeps the file a valid workflow.
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,6 +20,7 @@ concurrency:
 jobs:
   deploy:
     # Pre-releases are published for testing and must not reach production.
+    # Only for the release trigger: a manual run has no release and always runs.
     if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     # Secrets and variables are read from this environment (Settings >

@@ -109,10 +109,17 @@ archive is never replaced. The release tag must be the version in
 
 ## Deployment
 
-The [Deploy](.github/workflows/deploy.yml) workflow builds, tests and copies the
-theme to a server over SSH each time a GitHub release is published (except
-pre-releases). The previous version is kept in `flat-theme.previous` next to the
-deployed `flat-theme`; to roll back, run on the server:
+The [Deploy](.github/workflows/deploy.yml) workflow is disabled: a published
+release no longer runs it, and swizzin installs the theme from the release
+archive instead. Its `release` trigger is kept commented in the file. It can
+still be run by hand: Actions > Deploy > Run workflow, choosing a release tag in
+"Use workflow from" (the `production` environment only accepts tags). A manual
+run deploys that tag, pre-release or not.
+
+When enabled, it builds, tests and copies the theme to a server over SSH each
+time a GitHub release is published (except pre-releases). The previous version
+is kept in `flat-theme.previous` next to the deployed `flat-theme`; to roll
+back, run on the server:
 
 ```sh
 cd <DEPLOY_DIR> && rm -rf flat-theme && mv flat-theme.previous flat-theme
