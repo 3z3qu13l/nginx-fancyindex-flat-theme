@@ -223,12 +223,18 @@ function generateList()
    * single remaining cell containing the filename. */
   list.tHead.children[0].classList.add('d-none', 'd-md-table-row');
 
-  /* Remove the 'Parent Directory' row, as the navigation is covered by the
-   * breadcrumbs. It is checked by its link, as fancyindex omits it at the root
-   * and with 'fancyindex_hide_parent_dir on'. */
-  const parent = list.tBodies[0].rows[0];
-  if (parent && parent.querySelector('a[href^="../"]'))
-    parent.remove();
+  /* Remove the parent (and current) directory rows, as the navigation is
+   * covered by the breadcrumbs. Rows are checked by their link, as fancyindex
+   * omits the parent row at the root and with 'fancyindex_hide_parent_dir on',
+   * and on Cygwin also lists './' and '../' among the files (sorted, with the
+   * sort query). */
+  for (const row of Array.from(list.tBodies[0].rows))
+    {
+      const link = row.querySelector('a');
+      const target = link && link.getAttribute('href').split('?')[0];
+      if (target == './' || target == '../')
+        row.remove();
+    }
 
   /* Iterate over all rows (including the thead) to add individual classes for
    * each cell or adding new cells. The rows are copied first: 'list.rows' is
