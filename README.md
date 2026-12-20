@@ -107,42 +107,6 @@ archive holds the `build` directory (paths start with `build/`), built for
 archive is never replaced. The release tag must be the version in
 `package.json` (e.g. `1.3.3`), which the header appends to its URLs.
 
-## Deployment
-
-The [Deploy](.github/workflows/deploy.yml) workflow is disabled: a published
-release no longer runs it, and swizzin installs the theme from the release
-archive instead. Its `release` trigger is kept commented in the file. It can
-still be run by hand: Actions > Deploy > Run workflow, choosing a release tag in
-"Use workflow from" (the `production` environment only accepts tags). A manual
-run deploys that tag, pre-release or not.
-
-When enabled, it builds, tests and copies the theme to a server over SSH each
-time a GitHub release is published (except pre-releases). The previous version
-is kept in `flat-theme.previous` next to the deployed `flat-theme`; to roll
-back, run on the server:
-
-```sh
-cd <DEPLOY_DIR> && rm -rf flat-theme && mv flat-theme.previous flat-theme
-```
-
-It reads its settings from the `production` environment (Settings >
-Environments):
-
-| Name                 | Kind     | Example                                     |
-|----------------------|----------|---------------------------------------------|
-| `DEPLOY_HOST`        | secret   | `203.0.113.10`                              |
-| `DEPLOY_PORT`        | secret   | `22`                                        |
-| `DEPLOY_USER`        | secret   | `deploy`                                    |
-| `DEPLOY_SSH_KEY`     | secret   | private key, without passphrase             |
-| `DEPLOY_KNOWN_HOSTS` | secret   | output of `ssh-keyscan -p <port> <host>`    |
-| `THEME_URL`          | variable | `/fancyindex/theme/flat-theme`              |
-| `DEPLOY_DIR`         | variable | `/srv/fancyindex/theme`                     |
-
-The SSH user needs write access to `DEPLOY_DIR`, and the server must accept SSH
-connections from GitHub's runners. Check the host keys given in
-`DEPLOY_KNOWN_HOSTS` against the server's own (`ssh-keygen -lf
-/etc/ssh/ssh_host_ed25519_key.pub`), as `ssh-keyscan` trusts whatever answers.
-
 ## License
 
 The nginx-fancyindex-flat-theme is free software: you can redistribute it and/or
