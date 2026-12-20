@@ -68,6 +68,7 @@ need [Node.js](https://nodejs.org/en/download) (the version is set in
 npm ci
 npm run make
 npm test
+npm run lint
 ```
 
 The compiled sources for the theme will be located in the `build` directory.

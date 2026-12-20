@@ -84,7 +84,7 @@ function generateBreadcrumbs()
       {
         return decodeURIComponent(segment);
       }
-    catch (e)
+    catch
       {
         return segment;
       }

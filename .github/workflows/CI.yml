@@ -21,8 +21,23 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
+    - name: Lint
+      run: npm run lint
+
     - name: Run tests
       run: npm test
 
     - name: Build
       run: make clean all
+
+    - name: Build the header with the theme inlined
+      run: |
+        npm run merge
+        # The theme's CSS and JavaScript are inlined, not loaded from /theme/.
+        # ('! grep' would not stop the step: bash -e ignores negated commands.)
+        if grep -E '/theme\.css|/js/(breadcrumbs|list)\.js' build/header_full.html; then
+          echo "::error::header_full.html still loads the theme's files"; exit 1
+        fi
+        grep -q '<style>' build/header_full.html
+        grep -q 'generateBreadcrumbs' build/header_full.html
+        grep -q 'generateList' build/header_full.html
