@@ -84,7 +84,7 @@ function generateBreadcrumbs()
       {
         return decodeURIComponent(segment);
       }
-    catch (e)
+    catch
       {
         return segment;
       }
@@ -92,8 +92,9 @@ function generateBreadcrumbs()
 
   /* Get the path of the current directory and split it into the list of paths.
    * The trailing slash will be removed to avoid an empty breadcrumb at the end
-   * of the list. */
-  var crumbs = window.location.pathname.replace(/\/$/, '').split('/');
+   * of the list. Repeated slashes are merged, as nginx does: a link starting
+   * with '//' would lead to another site. */
+  var crumbs = window.location.pathname.replace(/\/{2,}/g, '/').replace(/\/$/, '').split('/');
 
   /* Iterate over the breadcrumbs and generate a link for each crumb. The home
    * directory will have the special name 'Home' and the current directory will

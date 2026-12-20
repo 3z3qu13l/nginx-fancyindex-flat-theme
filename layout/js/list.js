@@ -54,9 +54,13 @@ function generateList()
       return 'folder';
 
     /* For all other kinds of files, check the file extension (converted to
-     * lower case to ignore the extension's case). */
-    switch (filename.split('.').pop().toLowerCase())
+     * lower case to ignore the extension's case). A name without a dot, or
+     * with a leading one only ('.bashrc'), has no extension: a file named 'bin'
+     * is not a .bin file. */
+    const dot = filename.lastIndexOf('.');
+    switch ((dot > 0) ? filename.slice(dot + 1).toLowerCase() : '')
       {
+      case 'nfo':
       case 'txt':
         return 'text';
 
@@ -70,10 +74,12 @@ function generateList()
       case 'png':
       case 'tif':
       case 'tiff':
+      case 'webp':
         return 'image';
 
       case 'aac':
       case 'aiff':
+      case 'flac':
       case 'm4a':
       case 'mp3':
       case 'ogg':
@@ -121,6 +127,7 @@ function generateList()
       case 'tlz':
       case 'txz':
       case 'xz':
+      case 'zip':
       case 'cbz':
       case 'cbr':
         return 'archive';

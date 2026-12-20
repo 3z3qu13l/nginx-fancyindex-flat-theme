@@ -81,6 +81,12 @@ test('breadcrumbs show only Home at the root', async () => {
                    ['Home']);
 });
 
+test('breadcrumbs merge repeated slashes, so no link leads to another site', async () => {
+  const document = await render('//evil.example//films/', ['a.pdf']);
+  assert.deepEqual([...document.querySelectorAll('#breadcrumbs a')].map((a) => a.getAttribute('href')),
+                   ['/', '/evil.example/']);
+});
+
 test('list gets an icon per file type and drops the parent directory row', async () => {
   const document = await render('/films/', ['sub/', 'doc.PDF', 'notes.txt', 'unknown.xyz']);
   const list = document.getElementById('list');
@@ -93,6 +99,19 @@ test('list gets an icon per file type and drops the parent directory row', async
                     'fa-solid fa-file']);
   assert.ok(list.classList.contains('table'));
   assert.equal(list.rows[0].cells[0].innerHTML, '');
+});
+
+test('list gives archive and media icons to common extensions', async () => {
+  const document = await render('/films/', ['backup.zip', 'song.flac', 'pic.webp', 'film.nfo']);
+  assert.deepEqual([...document.querySelectorAll('#list i')].map((i) => i.className),
+                   ['fa-solid fa-file-archive', 'fa-solid fa-file-audio', 'fa-solid fa-file-image',
+                    'fa-solid fa-file-text']);
+});
+
+test('list gives the generic icon to a name without extension', async () => {
+  const document = await render('/films/', ['bin', 'a', 'README', '.bashrc', '.gz']);
+  assert.deepEqual([...document.querySelectorAll('#list i')].map((i) => i.className),
+                   Array(5).fill('fa-solid fa-file'));
 });
 
 test('list picks the icon from the link when fancyindex truncates the name', async () => {
