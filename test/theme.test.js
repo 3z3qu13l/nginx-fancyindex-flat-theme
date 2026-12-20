@@ -81,6 +81,12 @@ test('breadcrumbs show only Home at the root', async () => {
                    ['Home']);
 });
 
+test('breadcrumbs merge repeated slashes, so no link leads to another site', async () => {
+  const document = await render('//evil.example//films/', ['a.pdf']);
+  assert.deepEqual([...document.querySelectorAll('#breadcrumbs a')].map((a) => a.getAttribute('href')),
+                   ['/', '/evil.example/']);
+});
+
 test('list gets an icon per file type and drops the parent directory row', async () => {
   const document = await render('/films/', ['sub/', 'doc.PDF', 'notes.txt', 'unknown.xyz']);
   const list = document.getElementById('list');
