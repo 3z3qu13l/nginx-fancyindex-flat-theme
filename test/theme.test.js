@@ -101,6 +101,19 @@ test('list gets an icon per file type and drops the parent directory row', async
   assert.equal(list.rows[0].cells[0].innerHTML, '');
 });
 
+test('list gives archive and media icons to common extensions', async () => {
+  const document = await render('/films/', ['backup.zip', 'song.flac', 'pic.webp', 'film.nfo']);
+  assert.deepEqual([...document.querySelectorAll('#list i')].map((i) => i.className),
+                   ['fa-solid fa-file-archive', 'fa-solid fa-file-audio', 'fa-solid fa-file-image',
+                    'fa-solid fa-file-text']);
+});
+
+test('list gives the generic icon to a name without extension', async () => {
+  const document = await render('/films/', ['bin', 'a', 'README', '.bashrc', '.gz']);
+  assert.deepEqual([...document.querySelectorAll('#list i')].map((i) => i.className),
+                   Array(5).fill('fa-solid fa-file'));
+});
+
 test('list picks the icon from the link when fancyindex truncates the name', async () => {
   const document = await render('/films/', [['a%20very%20long%20report%20name.pdf', 'a very long rep..&gt;']]);
   assert.equal(document.querySelector('#list i').className, 'fa-solid fa-file-pdf');
